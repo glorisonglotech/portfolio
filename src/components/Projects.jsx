@@ -166,16 +166,6 @@ const devCategories = [
   { label: "Frontend",   icon: Code2    },
 ];
 
-// ── Scan line ─────────────────────────────────────────────────────
-const ScanLine = () => (
-  <motion.div
-    className="absolute left-0 right-0 h-px bg-red-400/40 dark:bg-red-500/30 pointer-events-none z-10"
-    initial={{ top: "0%" }}
-    animate={{ top: ["0%", "100%", "0%"] }}
-    transition={{ duration: 3.5, repeat: Infinity, ease: "linear" }}
-  />
-);
-
 // ── Animated terminal output for cyber cards ──────────────────────
 const CyberTerminal = ({ findings, isHovered, canHover }) => {
   const [visibleLines, setVisibleLines] = useState(0);
@@ -253,12 +243,9 @@ const DevCard = ({ project, index }) => {
         relative rounded-xl border overflow-hidden
         backdrop-blur-sm transition-all duration-300 flex flex-col h-full
         ${isHovered
-          ? "border-red-500 shadow-xl shadow-red-500/15 dark:shadow-red-500/25 bg-white/90 dark:bg-black/50"
+          ? "border-red-300 dark:border-red-500/30 shadow-md bg-white/90 dark:bg-black/50"
           : "border-red-200 dark:border-red-500/20 bg-white/70 dark:bg-black/30"}
       `}>
-        {isHovered && <ScanLine />}
-        <span className="absolute top-2 left-2 font-mono text-xs text-red-300 dark:text-red-500/30 group-hover:text-red-400 dark:group-hover:text-red-500/60 transition-colors z-10">[</span>
-        <span className="absolute top-2 right-2 font-mono text-xs text-red-300 dark:text-red-500/30 group-hover:text-red-400 dark:group-hover:text-red-500/60 transition-colors z-10">]</span>
 
         <div className="relative overflow-hidden aspect-video">
           <img
@@ -274,19 +261,6 @@ const DevCard = ({ project, index }) => {
               <span className="font-mono text-xs text-red-400 font-bold">{project.category}</span>
             </div>
           </div>
-          <motion.div
-            className="absolute top-0 left-0 right-0 px-3 py-2 flex items-center gap-2 bg-black/70 backdrop-blur-sm border-b border-red-500/30"
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: isHovered ? 1 : 0, y: isHovered ? 0 : -10 }}
-            transition={{ duration: 0.2 }}
-          >
-            <div className="w-2 h-2 rounded-full bg-red-500" />
-            <div className="w-2 h-2 rounded-full bg-yellow-500" />
-            <div className="w-2 h-2 rounded-full bg-green-500" />
-            <span className="font-mono text-xs text-gray-400 ml-1 truncate">
-              ~/projects/{project.title.toLowerCase().replace(/\s+/g, "-")}
-            </span>
-          </motion.div>
         </div>
 
         <div className="p-4 sm:p-6 flex flex-col flex-1">
@@ -294,7 +268,7 @@ const DevCard = ({ project, index }) => {
           <p className="text-[13px] sm:text-sm text-gray-500 dark:text-muted-foreground leading-relaxed mb-3.5 sm:mb-4 flex-1">{project.description}</p>
           <div className="flex flex-wrap gap-1.5 mb-4 sm:mb-5">
             {project.tags.map(tag => (
-              <span key={tag} className="font-mono text-xs px-2 py-0.5 rounded bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/25 text-red-600 dark:text-red-400">{tag}</span>
+              <span key={tag} className="text-xs px-2 py-0.5 rounded bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/25 text-red-600 dark:text-red-400">{tag}</span>
             ))}
           </div>
           <div className="border-t border-red-100 dark:border-red-500/10 pt-3.5 sm:pt-4 flex gap-2 sm:gap-3">
@@ -311,8 +285,6 @@ const DevCard = ({ project, index }) => {
           </div>
         </div>
 
-        <motion.div className="absolute bottom-0 left-0 right-0 h-px bg-red-500"
-          initial={{ scaleX: 0 }} animate={{ scaleX: isHovered ? 1 : 0 }} transition={{ duration: 0.3 }} />
       </div>
     </motion.div>
   );
@@ -338,12 +310,9 @@ const CyberCard = ({ project, index }) => {
         relative rounded-xl border overflow-hidden
         backdrop-blur-sm transition-all duration-300 flex flex-col h-full
         ${isHovered
-          ? "border-red-500 shadow-xl shadow-red-500/15 dark:shadow-red-500/25 bg-white/90 dark:bg-black/50"
+          ? "border-red-300 dark:border-red-500/30 shadow-md bg-white/90 dark:bg-black/50"
           : "border-red-200 dark:border-red-500/20 bg-white/70 dark:bg-black/30"}
       `}>
-        {isHovered && <ScanLine />}
-        <span className="absolute top-2 left-2 font-mono text-xs text-red-300 dark:text-red-500/30 group-hover:text-red-400 dark:group-hover:text-red-500/60 transition-colors z-10">[</span>
-        <span className="absolute top-2 right-2 font-mono text-xs text-red-300 dark:text-red-500/30 group-hover:text-red-400 dark:group-hover:text-red-500/60 transition-colors z-10">]</span>
 
         {/* Terminal visual replaces image */}
         <CyberTerminal findings={project.findings} isHovered={isHovered} canHover={canHover} />
@@ -370,7 +339,7 @@ const CyberCard = ({ project, index }) => {
 
           <div className="flex flex-wrap gap-1.5 mb-4">
             {project.tags.map(tag => (
-              <span key={tag} className="font-mono text-xs px-2 py-0.5 rounded bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/25 text-red-600 dark:text-red-400">{tag}</span>
+              <span key={tag} className="text-xs px-2 py-0.5 rounded bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/25 text-red-600 dark:text-red-400">{tag}</span>
             ))}
           </div>
 
@@ -389,8 +358,6 @@ const CyberCard = ({ project, index }) => {
           </div>
         </div>
 
-        <motion.div className="absolute bottom-0 left-0 right-0 h-px bg-red-500"
-          initial={{ scaleX: 0 }} animate={{ scaleX: isHovered ? 1 : 0 }} transition={{ duration: 0.3 }} />
       </div>
     </motion.div>
   );

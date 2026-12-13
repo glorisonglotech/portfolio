@@ -2,6 +2,7 @@ import { Code2, Database, Globe, GitBranch, Cloud, Zap, GraduationCap, Briefcase
 import { VerticalTimeline, VerticalTimelineElement } from "react-vertical-timeline-component";
 import "react-vertical-timeline-component/style.min.css";
 import { motion } from "framer-motion";
+import { useTheme } from "@/hooks/useTheme";
 
 const devSkills = [
   { name: "React", icon: Code2 },
@@ -40,13 +41,13 @@ const education = [
   {
     degree: "Google Cybersecurity Professional Certificate",
     school: "Google (Coursera)",
-    period: "2026 — Present",
+    period: "Dec 2026",
     description: "Coursework in SIEM tooling, intrusion detection, Linux and SQL, plus Python automation for security tasks — centred on detection, triage and incident response workflows.",
   },
   {
     degree: "Security Analyst Specialization",
     school: "Cyber Shujaa",
-    period: "2026 — Present",
+    period: "2026",
     description: "SOC-focused training in threat detection, incident response and security monitoring, delivered through the Cyber Shujaa programme run by USIU-Africa, Serianu and the Kenya Bankers Association.",
   },
   {
@@ -92,13 +93,9 @@ const SkillCard = ({ skill, index }) => {
         overflow-hidden transition-all duration-300
         bg-white/70 dark:bg-black/30
         border-red-200 dark:border-red-500/20
-        hover:border-red-500 hover:bg-red-50/80 dark:hover:bg-black/50
-        hover:shadow-lg hover:shadow-red-500/10 dark:hover:shadow-red-500/20
+        hover:border-red-300 dark:hover:border-red-500/40 hover:bg-red-50/80 dark:hover:bg-black/50
+        hover:shadow-md
       ">
-        {/* Corner brackets */}
-        <span className="absolute top-1.5 left-1.5 font-mono text-xs text-red-300 dark:text-red-500/30 group-hover:text-red-400 dark:group-hover:text-red-500/60 transition-colors">[</span>
-        <span className="absolute top-1.5 right-1.5 font-mono text-xs text-red-300 dark:text-red-500/30 group-hover:text-red-400 dark:group-hover:text-red-500/60 transition-colors">]</span>
-
         <div className="
           w-12 h-12 rounded-lg flex items-center justify-center
           border transition-all duration-300
@@ -150,6 +147,22 @@ const SectionLabel = ({ icon: Icon, label, color = "red" }) => {
 
 // ── Main About ────────────────────────────────────────────────────
 export const About = () => {
+  const { theme } = useTheme();
+  const isDark = theme === "dark";
+  const timelineLine = isDark ? "rgba(239,68,68,0.35)" : "rgba(239,68,68,0.22)";
+  const timelineArrow = isDark ? "#7f1d1d" : "#fecaca";
+  const workIconStyle = {
+    background: "#ef4444",
+    color: "#fff",
+    boxShadow: isDark ? "0 0 0 3px rgba(239,68,68,0.28)" : "0 0 0 3px rgba(239,68,68,0.14)",
+  };
+  const eduIconStyle = {
+    background: isDark ? "#0b0b0f" : "#ffffff",
+    color: "#ef4444",
+    border: "2px solid #ef4444",
+    boxShadow: isDark ? "0 0 0 3px rgba(239,68,68,0.22)" : "0 0 0 3px rgba(239,68,68,0.12)",
+  };
+
   return (
     <section id="about" className="py-20 bg-background relative overflow-hidden">
 
@@ -161,10 +174,6 @@ export const About = () => {
             "linear-gradient(rgba(239,68,68,0.8) 1px,transparent 1px),linear-gradient(90deg,rgba(239,68,68,0.8) 1px,transparent 1px)",
           backgroundSize: "40px 40px",
         }}
-      />
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{ backgroundImage: "repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.025) 2px,rgba(0,0,0,0.025) 4px)" }}
       />
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -219,10 +228,10 @@ export const About = () => {
             </div>
 
             <p className="text-sm sm:text-base lg:text-lg text-gray-600 dark:text-muted-foreground leading-relaxed mb-5">
-              I&apos;m a <strong>cybersecurity analyst</strong> and full-stack engineer working where code meets risk. I test web applications for the flaws that actually get exploited &mdash; broken access control, injection, weak authentication &mdash; then write the fix in React, Node.js and MongoDB.
+              I&apos;m a <strong>cybersecurity analyst</strong> and full-stack engineer working where code meets risk. I test web applications and systems for the flaws that actually get exploited &mdash; broken access control, injection, weak authentication &mdash; then write the fix in React, Node.js and MongoDB.
             </p>
             <p className="text-sm sm:text-base lg:text-lg text-gray-600 dark:text-muted-foreground leading-relaxed mb-5">
-              My training runs in two directions. Defensively, I&apos;m completing the <strong>Google Cybersecurity Professional Certificate</strong> and the <strong>Cyber Shujaa Security Analyst</strong> programme, covering SIEM operations, network defense and incident response. Offensively, I&apos;ve completed Cisco&apos;s <strong>Ethical Hacker</strong> course and the Cisco/ICT Authority <strong>Junior Cybersecurity Career Path</strong>, with lab work in reconnaissance, vulnerability analysis and exploitation.
+              My training runs in two directions. Defensively, I&apos;ve completed the <strong>Google Cybersecurity Professional Certificate</strong> and the <strong>Cyber Shujaa Security Analyst</strong> programme, covering SIEM operations, network defense and incident response. Offensively, I&apos;ve completed Cisco&apos;s <strong>Ethical Hacker</strong> course and the Cisco/ICT Authority <strong>Junior Cybersecurity Career Path</strong>, with lab work in reconnaissance, vulnerability analysis and exploitation.
             </p>
             <p className="text-sm sm:text-base lg:text-lg text-gray-600 dark:text-muted-foreground leading-relaxed">
               Day to day that means <strong>Burp Suite, Nmap, Wireshark and Kali</strong> against deliberately vulnerable targets, and OWASP-driven hardening in the applications I build. I document findings so a developer can reproduce and fix them &mdash; severity, evidence, remediation &mdash; because a report nobody can action is just noise.
@@ -272,7 +281,7 @@ export const About = () => {
           <h3 className="text-xl sm:text-2xl font-bold text-red-500 font-mono">[Experience & Education]</h3>
         </motion.div>
 
-        <VerticalTimeline lineColor="rgba(239,68,68,0.4)">
+        <VerticalTimeline lineColor={timelineLine}>
 
           {experience.map((job, index) => (
             <VerticalTimelineElement
@@ -284,10 +293,10 @@ export const About = () => {
                 padding: 0,
                 border: "none",
               }}
-              contentArrowStyle={{ borderRight: "7px solid #ef4444" }}
+              contentArrowStyle={{ borderRight: `7px solid ${timelineArrow}` }}
               date={job.period}
               dateClassName="font-mono text-xs sm:text-sm text-red-600 dark:text-red-400 font-semibold"
-              iconStyle={{ background: "#ef4444", color: "#fff", boxShadow: "0 0 0 3px rgba(239,68,68,0.3)" }}
+              iconStyle={workIconStyle}
               icon={<Briefcase />}
             >
               <motion.div
@@ -300,7 +309,7 @@ export const About = () => {
                   bg-white/70 dark:bg-black/30
                   border-red-200 dark:border-red-500/20
                   backdrop-blur-sm overflow-hidden
-                  hover:border-red-500 hover:shadow-lg hover:shadow-red-500/10 dark:hover:shadow-red-500/20
+                  hover:border-red-300 dark:hover:border-red-500/40 hover:shadow-md
                   transition-all duration-300
                 "
               >
@@ -326,8 +335,10 @@ export const About = () => {
                 </p>
 
                 <div className="mt-4 pt-3 border-t border-red-100 dark:border-red-500/10 flex items-center gap-2">
-                  <span className="inline-block w-1.5 h-1.5 rounded-full bg-green-500" />
-                  <span className="font-mono text-xs text-green-600 dark:text-green-400/70">status.Contract Completed</span>
+                  <span className={`inline-block w-1.5 h-1.5 rounded-full ${job.period.includes("Present") ? "bg-sky-500" : "bg-green-500"}`} />
+                  <span className={`font-mono text-xs ${job.period.includes("Present") ? "text-sky-600 dark:text-sky-400/70" : "text-green-600 dark:text-green-400/70"}`}>
+                    {job.period.includes("Present") ? "Current" : "Completed"}
+                  </span>
                 </div>
               </motion.div>
             </VerticalTimelineElement>
@@ -343,10 +354,10 @@ export const About = () => {
                 padding: 0,
                 border: "none",
               }}
-              contentArrowStyle={{ borderRight: "7px solid #ef4444" }}
+              contentArrowStyle={{ borderRight: `7px solid ${timelineArrow}` }}
               date={edu.period}
               dateClassName="font-mono text-xs sm:text-sm text-red-600 dark:text-red-400 font-semibold"
-              iconStyle={{ background: "#1f2937", color: "#ef4444", boxShadow: "0 0 0 3px rgba(239,68,68,0.3)", border: "2px solid #ef4444" }}
+              iconStyle={eduIconStyle}
               icon={<GraduationCap />}
             >
               <motion.div
@@ -359,7 +370,7 @@ export const About = () => {
                   bg-white/70 dark:bg-black/30
                   border-red-200 dark:border-red-500/20
                   backdrop-blur-sm overflow-hidden
-                  hover:border-red-500 hover:shadow-lg hover:shadow-red-500/10 dark:hover:shadow-red-500/20
+                  hover:border-red-300 dark:hover:border-red-500/40 hover:shadow-md
                   transition-all duration-300
                 "
               >
@@ -387,8 +398,10 @@ export const About = () => {
                 )}
 
                 <div className="mt-4 pt-3 border-t border-red-100 dark:border-red-500/10 flex items-center gap-2">
-                  <span className="inline-block w-1.5 h-1.5 rounded-full bg-blue-500" />
-                  <span className="font-mono text-xs text-blue-600 dark:text-blue-400/70">cert.verified</span>
+                  <span className={`inline-block w-1.5 h-1.5 rounded-full ${edu.period.includes("Present") ? "bg-yellow-500" : "bg-green-500"}`} />
+                  <span className={`font-mono text-xs ${edu.period.includes("Present") ? "text-yellow-600 dark:text-yellow-400/70" : "text-green-600 dark:text-green-400/70"}`}>
+                    {edu.period.includes("Present") ? "In progress" : "Completed"}
+                  </span>
                 </div>
               </motion.div>
             </VerticalTimelineElement>

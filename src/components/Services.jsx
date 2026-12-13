@@ -102,15 +102,6 @@ const severityConfig = {
   },
 };
 
-const ScanLine = () => (
-  <motion.div
-    className="absolute left-0 right-0 h-px bg-red-400/40 dark:bg-red-500/30 pointer-events-none"
-    initial={{ top: "0%" }}
-    animate={{ top: ["0%", "100%", "0%"] }}
-    transition={{ duration: 3.5, repeat: Infinity, ease: "linear" }}
-  />
-);
-
 export const Services = () => {
   const [hoveredMern, setHoveredMern] = useState(null);
   const [hoveredCyber, setHoveredCyber] = useState(null);
@@ -126,12 +117,6 @@ export const Services = () => {
             "linear-gradient(rgba(239,68,68,0.8) 1px,transparent 1px),linear-gradient(90deg,rgba(239,68,68,0.8) 1px,transparent 1px)",
           backgroundSize: "40px 40px",
         }}
-      />
-
-      {/* Scan-line overlay */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{ backgroundImage: "repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.025) 2px,rgba(0,0,0,0.025) 4px)" }}
       />
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -197,13 +182,9 @@ export const Services = () => {
                     backdrop-blur-sm overflow-hidden
                     transition-all duration-300
                     ${isHovered
-                      ? "border-red-500 shadow-lg shadow-red-500/15 dark:shadow-red-500/20 bg-red-50/80 dark:bg-black/50"
+                      ? "border-red-300 dark:border-red-500/30 shadow-md bg-red-50/80 dark:bg-black/50"
                       : "border-red-200 dark:border-red-500/20 bg-white/70 dark:bg-black/30 hover:border-red-400 dark:hover:border-red-500/50"}
                   `}>
-                    {isHovered && <ScanLine />}
-
-                    <span className="absolute top-2 left-2 font-mono text-xs text-red-300 dark:text-red-500/30 group-hover:text-red-400 dark:group-hover:text-red-500/60 transition-colors">[</span>
-                    <span className="absolute top-2 right-2 font-mono text-xs text-red-300 dark:text-red-500/30 group-hover:text-red-400 dark:group-hover:text-red-500/60 transition-colors">]</span>
 
                     <div className={`
                       w-10 h-10 rounded-lg flex items-center justify-center mb-4 mt-2
@@ -271,13 +252,9 @@ export const Services = () => {
                     backdrop-blur-sm overflow-hidden
                     transition-all duration-300
                     ${isHovered
-                      ? `${sc.border} shadow-lg bg-red-50/80 dark:bg-black/50`
+                      ? `${sc.border} shadow-md bg-red-50/80 dark:bg-black/50`
                       : "border-red-200 dark:border-red-500/20 bg-white/70 dark:bg-black/30 hover:border-red-400 dark:hover:border-red-500/40"}
                   `}>
-                    {isHovered && <ScanLine />}
-
-                    <span className="absolute top-2 left-2 font-mono text-xs text-red-300 dark:text-red-500/30 group-hover:text-red-400 dark:group-hover:text-red-500/60 transition-colors">[</span>
-                    <span className="absolute top-2 right-2 font-mono text-xs text-red-300 dark:text-red-500/30 group-hover:text-red-400 dark:group-hover:text-red-500/60 transition-colors">]</span>
 
                     <div className="flex items-start justify-between mb-3 mt-2">
                       <div className={`

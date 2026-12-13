@@ -15,16 +15,6 @@ const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID ?? "service_c
 const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID ?? "template_ywc7jva";
 const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY ?? "64zHV5ie8P-zTJIuz";
 
-// Scan line — consistent with portfolio
-const ScanLine = () => (
-  <motion.div
-    className="absolute left-0 right-0 h-px bg-red-400/30 dark:bg-red-500/20 pointer-events-none z-10"
-    initial={{ top: "0%" }}
-    animate={{ top: ["0%", "100%", "0%"] }}
-    transition={{ duration: 3.5, repeat: Infinity, ease: "linear" }}
-  />
-);
-
 export const Contact = () => {
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -89,8 +79,6 @@ export const Contact = () => {
       {/* Background grid */}
       <div className="absolute inset-0 pointer-events-none opacity-[0.04] dark:opacity-[0.03]"
         style={{ backgroundImage: "linear-gradient(rgba(239,68,68,0.8) 1px,transparent 1px),linear-gradient(90deg,rgba(239,68,68,0.8) 1px,transparent 1px)", backgroundSize: "40px 40px" }} />
-      <div className="absolute inset-0 pointer-events-none"
-        style={{ backgroundImage: "repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.025) 2px,rgba(0,0,0,0.025) 4px)" }} />
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
@@ -121,8 +109,6 @@ export const Contact = () => {
               bg-white/70 dark:bg-black/30
               border-red-200 dark:border-red-500/20
               backdrop-blur-sm">
-              <ScanLine />
-
               {/* Terminal header */}
               <div className="flex items-center gap-2 px-4 py-3
                 bg-gray-50 dark:bg-black/60 border-b border-red-200 dark:border-red-500/20">

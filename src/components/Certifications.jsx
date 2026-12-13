@@ -1,11 +1,19 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Award, ExternalLink, Calendar, Shield, Code2, X, ZoomIn } from "lucide-react";
+import { Award, ExternalLink, Calendar, Shield, Code2, X, ZoomIn, BadgeCheck } from "lucide-react";
 import cybersecJ from "@/assets/cybersecJ.jpg";
 import cybershujaa from "@/assets/cybershujaa.png";
 import plp from "@/assets/plp.jpg";
 import ajira from "@/assets/ajira.jpg";
 import javascript from "@/assets/javascript.jpg";
+import courseraFoundations from "@/assets/1 (copy 3).jpg";
+import courseraAssetsThreats from "@/assets/1 (copy 4).jpg";
+import courseraNetworks from "@/assets/network and network security.jpg";
+import courseraDetection from "@/assets/1 (copy 2).jpg";
+import courseraPython from "@/assets/1 (copy 1).jpg";
+import courseraRisk from "@/assets/1 (copy 5).jpg";
+import courseraLinuxSql from "@/assets/1 (copy 6).jpg";
+import courseraJobs from "@/assets/1.jpg";
 
 const developerCertifications = [
   {
@@ -59,24 +67,102 @@ const cybersecurityCertifications = [
     title: "Security Analyst",
     issuer: "Cyber Shujaa (USIU-Africa · Serianu · Kenya Bankers Association)",
     date: "2026",
-    status: "In progress",
+    status: "Completed",
     credentialId: null,
     credentialUrl: null,
     skills: ["Network Defense", "Penetration Testing", "Vulnerability Analysis", "Security Operations"],
     icon: Shield,
     image: cybershujaa,
+  },
+  {
+    title: "Foundations of Cybersecurity",
+    issuer: "Google Career Certificates via Coursera",
+    date: "Dec 2026",
+    status: "Completed",
+    credentialId: "J33LVGB3I84S",
+    credentialUrl: "https://coursera.org/verify/J33LVGB3I84S",
+    skills: ["Cybersecurity Fundamentals", "CIA Triad", "Risk Management", "Compliance"],
+    icon: Shield,
+    image: courseraFoundations,
+  },
+  {
+    title: "Assets, Threats, and Vulnerabilities",
+    issuer: "Google Career Certificates via Coursera",
+    date: "Dec 2026",
+    status: "Completed",
+    credentialId: "LM2LQ5HJJ5SX",
+    credentialUrl: "https://coursera.org/verify/LM2LQ5HJJ5SX",
+    skills: ["Asset Management", "Threat Modeling", "Vulnerability Analysis", "Attack Vectors"],
+    icon: Shield,
+    image: courseraAssetsThreats,
+  },
+  {
+    title: "Connect and Protect: Networks and Network Security",
+    issuer: "Google Career Certificates via Coursera",
+    date: "Dec 2026",
+    status: "Completed",
+    credentialId: "9DSMHVFGDVTQ",
+    credentialUrl: "https://coursera.org/verify/9DSMHVFGDVTQ",
+    skills: ["Network Security", "Firewalls", "VPN", "Network Protocols", "Wi-Fi Security"],
+    icon: Shield,
+    image: courseraNetworks,
+  },
+  {
+    title: "Sound the Alarm: Detection and Response",
+    issuer: "Google Career Certificates via Coursera",
+    date: "Dec 2026",
+    status: "Completed",
+    credentialId: "ISQM4ILOK4VW",
+    credentialUrl: "https://coursera.org/verify/ISQM4ILOK4VW",
+    skills: ["SIEM", "Log Analysis", "Incident Response", "Threat Detection"],
+    icon: Shield,
+    image: courseraDetection,
+  },
+  {
+    title: "Automate Cybersecurity Tasks with Python",
+    issuer: "Google Career Certificates via Coursera",
+    date: "Dec 2026",
+    status: "Completed",
+    credentialId: "ATPQNGZK5DBQ",
+    credentialUrl: "https://coursera.org/verify/ATPQNGZK5DBQ",
+    skills: ["Python", "Automation", "Scripting", "Security Tooling"],
+    icon: Shield,
+    image: courseraPython,
+  },
+  {
+    title: "Play It Safe: Manage Security Risks",
+    issuer: "Google Career Certificates via Coursera",
+    date: "Dec 2026",
+    status: "Completed",
+    credentialId: "OLTBXZQOHCGO",
+    credentialUrl: "https://coursera.org/verify/OLTBXZQOHCGO",
+    skills: ["Risk Assessment", "Security Policies", "Compliance", "Privacy"],
+    icon: Shield,
+    image: courseraRisk,
+  },
+  {
+    title: "Tools of the Trade: Linux and SQL",
+    issuer: "Google Career Certificates via Coursera",
+    date: "Dec 2026",
+    status: "Completed",
+    credentialId: "R4EDPIEW5C0Q",
+    credentialUrl: "https://coursera.org/verify/R4EDPIEW5C0Q",
+    skills: ["Linux CLI", "Bash", "SQL", "Log Analysis", "Data Querying"],
+    icon: Shield,
+    image: courseraLinuxSql,
+  },
+  {
+    title: "Put It to Work: Prepare for Cybersecurity Jobs",
+    issuer: "Google Career Certificates via Coursera",
+    date: "Dec 2026",
+    status: "Completed",
+    credentialId: "3ICWL554KK8F",
+    credentialUrl: "https://coursera.org/verify/3ICWL554KK8F",
+    skills: ["Career Readiness", "Portfolio Building", "Interview Prep", "SOC Roles"],
+    icon: Shield,
+    image: courseraJobs,
   }
 ];
-
-// Scan line — consistent with rest of portfolio
-const ScanLine = () => (
-  <motion.div
-    className="absolute left-0 right-0 h-px bg-red-400/30 dark:bg-red-500/20 pointer-events-none z-10"
-    initial={{ top: "0%" }}
-    animate={{ top: ["0%", "100%", "0%"] }}
-    transition={{ duration: 3.5, repeat: Infinity, ease: "linear" }}
-  />
-);
 
 // Section label — matches Services/About/Skills
 const SectionLabel = ({ icon: Icon, label, color }) => {
@@ -164,16 +250,10 @@ const CertificationCard = ({ cert, index }) => {
           relative rounded-xl border overflow-hidden flex flex-col h-full
           backdrop-blur-sm transition-all duration-300
           ${isHovered
-            ? "border-red-500 shadow-lg shadow-red-500/15 dark:shadow-red-500/25 bg-white/90 dark:bg-black/50"
+            ? "border-red-300 dark:border-red-500/30 shadow-md bg-white/90 dark:bg-black/50"
             : "border-red-200 dark:border-red-500/20 bg-white/70 dark:bg-black/30"
           }
         `}>
-          {isHovered && <ScanLine />}
-
-          {/* Corner brackets */}
-          <span className="absolute top-2 left-2 font-mono text-xs text-red-300 dark:text-red-500/30 group-hover:text-red-400 dark:group-hover:text-red-500/60 transition-colors z-20">[</span>
-          <span className="absolute top-2 right-2 font-mono text-xs text-red-300 dark:text-red-500/30 group-hover:text-red-400 dark:group-hover:text-red-500/60 transition-colors z-20">]</span>
-
           {/* ── Certificate image preview ── */}
           <div
             className="relative h-36 sm:h-48 overflow-hidden cursor-pointer"
@@ -206,20 +286,6 @@ const CertificationCard = ({ cert, index }) => {
               </div>
             </motion.div>
 
-            {/* Terminal bar on image hover */}
-            <motion.div
-              className="absolute top-0 left-0 right-0 px-3 py-1.5 flex items-center gap-2 bg-black/70 backdrop-blur-sm border-b border-red-500/30"
-              initial={{ opacity: 0, y: -8 }}
-              animate={{ opacity: isHovered ? 1 : 0, y: isHovered ? 0 : -8 }}
-              transition={{ duration: 0.2 }}
-            >
-              <div className="w-2 h-2 rounded-full bg-red-500" />
-              <div className="w-2 h-2 rounded-full bg-yellow-500" />
-              <div className="w-2 h-2 rounded-full bg-green-500" />
-              <span className="font-mono text-xs text-gray-400 ml-1 truncate">
-                ~/certs/{cert.title.toLowerCase().replace(/\s+/g, "-")}.jpg
-              </span>
-            </motion.div>
           </div>
 
           {/* ── Content ── */}
@@ -266,13 +332,19 @@ const CertificationCard = ({ cert, index }) => {
                   <span className="text-gray-600 dark:text-gray-400">{cert.credentialId}</span>
                 </div>
               )}
+              {cert.credentialUrl && cert.credentialUrl !== "#" && (
+                <div className="flex items-center gap-1 text-green-600 dark:text-green-400 font-semibold">
+                  <BadgeCheck className="h-3.5 w-3.5" />
+                  <span>Verified</span>
+                </div>
+              )}
             </div>
 
             {/* Skills */}
             <div className="flex flex-wrap gap-1.5 flex-1">
               {cert.skills.map((skill, idx) => (
                 <span key={idx}
-                  className="font-mono text-[11px] sm:text-xs px-2 py-0.5 rounded
+                  className="text-[11px] sm:text-xs px-2 py-0.5 rounded
                     bg-red-50 dark:bg-red-500/10
                     border border-red-200 dark:border-red-500/25
                     text-red-600 dark:text-red-400"
@@ -289,7 +361,7 @@ const CertificationCard = ({ cert, index }) => {
                 <span className={`font-mono text-[11px] sm:text-xs truncate ${cert.status === "Completed"
                   ? "text-green-600 dark:text-green-400"
                   : "text-yellow-600 dark:text-yellow-400"}`}>
-                  {cert.status === "Completed" ? "cert.completed" : "cert.in_progress"}
+                  {cert.status === "Completed" ? "completed" : "in progress"}
                 </span>
               </div>
               <button
@@ -302,13 +374,6 @@ const CertificationCard = ({ cert, index }) => {
             </div>
           </div>
 
-          {/* Bottom glow */}
-          <motion.div
-            className="absolute bottom-0 left-0 right-0 h-px bg-red-500"
-            initial={{ scaleX: 0 }}
-            animate={{ scaleX: isHovered ? 1 : 0 }}
-            transition={{ duration: 0.3 }}
-          />
         </div>
       </motion.div>
     </>
@@ -318,6 +383,8 @@ const CertificationCard = ({ cert, index }) => {
 // ── Main section ──────────────────────────────────────────────────
 export const Certifications = () => {
   const totalCerts = developerCertifications.length + cybersecurityCertifications.length;
+  const completedCerts = [...developerCertifications, ...cybersecurityCertifications].filter(cert => cert.status === "Completed").length;
+  const inProgressCerts = [...developerCertifications, ...cybersecurityCertifications].filter(cert => cert.status === "In progress").length;
 
   return (
     <section id="certifications" className="py-16 sm:py-20 bg-secondary/20 relative overflow-hidden">
@@ -353,7 +420,7 @@ export const Certifications = () => {
             <span className="text-red-500 font-mono">[Certifications]</span>
           </h2>
           <p className="text-sm sm:text-lg text-gray-600 dark:text-muted-foreground max-w-2xl mx-auto">
-            Industry training in security operations, offensive testing and software engineering — completed and in progress
+            Industry training in security operations, offensive testing and software engineering — completed certifications and training
           </p>
         </motion.div>
 
@@ -388,7 +455,7 @@ export const Certifications = () => {
           {[
             { label: "Dev Certs",   value: `${developerCertifications.length}`,      dot: "bg-green-500" },
             { label: "Cyber Certs", value: `${cybersecurityCertifications.length}`,  dot: "bg-red-500"   },
-            { label: "Status",      value: "4 completed · 1 in progress",           dot: "bg-blue-500"  },
+            { label: "Status",      value: inProgressCerts > 0 ? `${completedCerts} completed · ${inProgressCerts} in progress` : `${completedCerts} completed`, dot: "bg-blue-500"  },
           ].map(item => (
             <div key={item.label} className="flex items-center gap-2">
               <span className={`inline-block w-2 h-2 rounded-full ${item.dot} animate-pulse`} />

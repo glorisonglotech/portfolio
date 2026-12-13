@@ -1389,15 +1389,6 @@ const ArticleModal = ({ post, onClose }) => {
   );
 };
 
-const ScanLine = () => (
-  <motion.div
-    className="absolute left-0 right-0 h-px bg-red-400/30 dark:bg-red-500/20 pointer-events-none z-10"
-    initial={{ top: "0%" }}
-    animate={{ top: ["0%", "100%", "0%"] }}
-    transition={{ duration: 3.5, repeat: Infinity, ease: "linear" }}
-  />
-);
-
 // ── Main Blog section ─────────────────────────────────────────────
 export const Blog = () => {
   const [activePost, setActivePost] = useState(null);
@@ -1416,8 +1407,6 @@ export const Blog = () => {
 
         <div className="absolute inset-0 pointer-events-none opacity-[0.04] dark:opacity-[0.03]"
           style={{ backgroundImage: "linear-gradient(rgba(239,68,68,0.8) 1px,transparent 1px),linear-gradient(90deg,rgba(239,68,68,0.8) 1px,transparent 1px)", backgroundSize: "40px 40px" }} />
-        <div className="absolute inset-0 pointer-events-none"
-          style={{ backgroundImage: "repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.025) 2px,rgba(0,0,0,0.025) 4px)" }} />
 
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
@@ -1456,13 +1445,9 @@ export const Blog = () => {
                     relative rounded-xl border overflow-hidden
                     backdrop-blur-sm transition-all duration-300 flex flex-col h-full
                     ${isHovered
-                      ? "border-red-500 shadow-lg shadow-red-500/15 dark:shadow-red-500/25 bg-white/90 dark:bg-black/50"
+                      ? "border-red-300 dark:border-red-500/30 shadow-md bg-white/90 dark:bg-black/50"
                       : "border-red-200 dark:border-red-500/20 bg-white/70 dark:bg-black/30"}
                   `}>
-                    {isHovered && <ScanLine />}
-
-                    <span className="absolute top-2 left-2 font-mono text-xs text-red-300 dark:text-red-500/30 group-hover:text-red-400 dark:group-hover:text-red-500/60 transition-colors z-10">[</span>
-                    <span className="absolute top-2 right-2 font-mono text-xs text-red-300 dark:text-red-500/30 group-hover:text-red-400 dark:group-hover:text-red-500/60 transition-colors z-10">]</span>
 
                     <div className="p-5 sm:p-6 flex flex-col flex-1">
                       {/* Category + date row */}

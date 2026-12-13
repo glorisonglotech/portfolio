@@ -131,24 +131,10 @@ const SkillCard = ({ category, index }) => {
         relative rounded-xl border p-4 sm:p-6 h-full
         backdrop-blur-sm overflow-hidden transition-all duration-300
         ${isHovered
-          ? `${c.border} shadow-lg bg-white/90 dark:bg-black/50`
+          ? `${c.border} shadow-md bg-white/90 dark:bg-black/50`
           : "border-red-200 dark:border-red-500/20 bg-white/70 dark:bg-black/30"
         }
       `}>
-
-        {/* Scan line on hover */}
-        {isHovered && (
-          <motion.div
-            className="absolute left-0 right-0 h-px bg-red-400/30 dark:bg-red-500/20 pointer-events-none"
-            initial={{ top: "0%" }}
-            animate={{ top: ["0%", "100%", "0%"] }}
-            transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
-          />
-        )}
-
-        {/* Corner brackets */}
-        <span className="absolute top-2 left-2 font-mono text-xs text-red-300 dark:text-red-500/30 group-hover:text-red-400 dark:group-hover:text-red-500/60 transition-colors">[</span>
-        <span className="absolute top-2 right-2 font-mono text-xs text-red-300 dark:text-red-500/30 group-hover:text-red-400 dark:group-hover:text-red-500/60 transition-colors">]</span>
 
         {/* Header */}
         <div className="flex items-center gap-2.5 sm:gap-3 mb-4 sm:mb-5 mt-1">
@@ -190,13 +176,6 @@ const SkillCard = ({ category, index }) => {
           </span>
         </div>
 
-        {/* Bottom glow */}
-        <motion.div
-          className="absolute bottom-0 left-0 right-0 h-px bg-red-500"
-          initial={{ scaleX: 0 }}
-          animate={{ scaleX: isHovered ? 1 : 0 }}
-          transition={{ duration: 0.3 }}
-        />
       </div>
     </motion.div>
   );
